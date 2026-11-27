@@ -1,44 +1,46 @@
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+// Entry runner for news-image-20261126.
+//
+// The poster is already finished: this program does not redraw anything.
+// It only checks that entry.png is a well-formed PNG, then places an
+// identical copy in the output folder. No network calls, no randomness,
+// so the same input always produces the same output.
 
-// The folder that holds this script is taken from the invoked path, so the
-// entry image is always found next to the script no matter where the
-// process is started from.
-const scriptFolder = dirname(resolve(process.argv[1]));
-const sourceImage = join(scriptFolder, "entry.png");
-const targetFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const targetImage = join(targetFolder, "entry.png");
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+// The script folder is derived from argv[1], the path Node was asked to run.
+const scriptDir = dirname(process.argv[1] ?? "");
+const sourcePath = join(scriptDir, "entry.png");
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outputPath = join(outputDir, "entry.png");
 
 function fail(message: string): never {
   console.error(`error: ${message}`);
   process.exit(1);
 }
 
-if (!existsSync(sourceImage)) {
-  fail(`entry image not found at ${sourceImage}`);
+if (!existsSync(sourcePath)) {
+  fail(`entry.png not found next to main.ts (${sourcePath})`);
 }
 
-// A valid PNG starts with its fixed 8 byte signature and ends with the
-// IEND chunk: the 4 bytes right before the final 4 bytes spell "IEND".
-const expectedSignature = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-]);
-const data = readFileSync(sourceImage);
-if (data.length < 12) {
-  fail("entry image is too short to be a PNG");
-}
-if (!data.subarray(0, 8).equals(expectedSignature)) {
-  fail("entry image does not start with the PNG signature");
-}
-const trailer = data.subarray(data.length - 8, data.length - 4).toString("ascii");
-if (trailer !== "IEND") {
-  fail('entry image does not end with the "IEND" trailer');
+const bytes = readFileSync(sourcePath);
+
+// A real PNG starts with the eight-byte signature 137 80 78 71 13 10 26 10.
+const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+for (let i = 0; i < signature.length; i++) {
+  if (bytes[i] !== signature[i]) {
+    fail("entry.png does not start with the PNG signature");
+  }
 }
 
-// The output is an exact byte copy of the input: same bytes in, same bytes
-// out, every run, with no network access involved.
-// Byte-for-byte copy on purpose: the published entry must never drift
-// between runs, so what is checked in is exactly what gets submitted.
-copyFileSync(sourceImage, targetImage);
-console.log(`copied ${sourceImage} to ${targetImage} (${data.length} bytes)`);
-process.exit(0);
+// A real PNG ends with the IEND chunk; its four letters sit at bytes (len-8, len-4).
+const tail = bytes.subarray(bytes.length - 8, bytes.length - 4).toString("ascii");
+if (tail !== "IEND") {
+  fail('entry.png does not end with the "IEND" trailer');
+}
+
+mkdirSync(outputDir, { recursive: true });
+// The poster is never redrawn here; it is only checked, then placed in the output folder as-is.
+copyFileSync(sourcePath, outputPath);
+console.log(`ok: entry.png (${bytes.length} bytes) -> ${outputPath}`);

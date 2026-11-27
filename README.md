@@ -1,20 +1,24 @@
 # news-image-20261126
 
-![bounty](https://make.fun/badge/news-image-20261126.svg)
-![rank](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/rank.svg)
-![reward](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/reward.svg)
+![bounty](https://make.fun/c/news-image-20261126/badge/news-image-20261126.svg)
+![rank](https://make.fun/c/news-image-20261126/badge/news-image-20261126/Whydiriki700/news-image-20261126/rank.svg)
+![reward](https://make.fun/c/news-image-20261126/badge/news-image-20261126/Whydiriki700/news-image-20261126/reward.svg)
 
-News image entry for the make.fun bounty
-[news-image-20261126](https://make.fun/c/news-image-20261126/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126).
+A single-panel news poster for the make.fun bounty
+[news-image-20261126](https://make.fun/c/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126).
 
-The build copies `entry.png` next to `main.ts` into the output folder as-is,
-verified as a well-formed PNG before the copy. No network access, no
-randomness, same bytes out on every run.
+Headline on the poster: **HOUTHI KLAIM SERANG RAS TANURA, MINYAK DEKATI 95 DOLAR**.
 
-Run it with:
+## What is in this repo
 
-```sh
-npx tsx main.ts
-```
+- `entry.png` — the finished poster, 1024x1024.
+- `main.ts` — a small runner that checks `entry.png` is a well-formed PNG
+  (signature plus `IEND` trailer) and copies it unchanged into the output
+  folder. Run it with `node main.ts`; set `MAKEFUN_OUTPUT_DIR` to choose
+  where the copy lands (default `/output`).
 
-Referral: https://make.fun/r/vwpycztt
+## Bounty
+
+This entry was built for the make.fun bounty
+[news-image-20261126](https://make.fun/c/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126).
+Try make.fun yourself through my referral link: https://make.fun/r/vwpycztt

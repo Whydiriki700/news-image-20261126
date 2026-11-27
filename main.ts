@@ -9,6 +9,9 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 // The script folder is derived from argv[1], the path Node was asked to run.
+// argv[1] is the honest anchor here: it points at the file actually executed,
+// so entry.png is always found beside it even when the command is launched
+// from a different working directory.
 const scriptDir = dirname(process.argv[1] ?? "");
 const sourcePath = join(scriptDir, "entry.png");
 

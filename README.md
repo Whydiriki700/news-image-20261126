@@ -1,35 +1,20 @@
 # news-image-20261126
 
-[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
-[![rank](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
-[![reward](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+![bounty](https://make.fun/badge/news-image-20261126.svg)
+![rank](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/rank.svg)
+![reward](https://make.fun/badge/news-image-20261126/Whydiriki700/news-image-20261126/reward.svg)
 
-## Status
+News image entry for the make.fun bounty
+[news-image-20261126](https://make.fun/c/news-image-20261126/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126).
 
-Ini frame entry untuk kompetisi news-image-20261126. Gambar di repo saat ini adalah placeholder starter dari kit. Poster final dibangun pagi 27 November 2026 dari berita lengkap Kamis 26 November 2026 dan disubmit sebelum deadline 28 November 2026 00:00 UTC.
+The build copies `entry.png` next to `main.ts` into the output folder as-is,
+verified as a well-formed PNG before the copy. No network access, no
+randomness, same bytes out on every run.
 
-## Cara main.ts bekerja
-
-`main.ts` adalah program penjaga gerbang: ia memvalidasi `entry.png` di sampingnya (magic PNG, potongan IHDR, lebar dan tinggi paling banyak 1024, ukuran paling banyak 1 MiB, trailer IEND), lalu menyalinnya apa adanya ke folder keluaran.
-
-Jalankan secara lokal:
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out npx tsx main.ts
-```
-
-atau dengan `tsx` terpasang global:
+Run it with:
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out tsx main.ts
+npx tsx main.ts
 ```
 
-Tanpa `MAKEFUN_OUTPUT_DIR`, keluaran ditulis ke `/output`.
-
-## Bounty
-
-Kompetisi: https://make.fun/bounty/news-image-20261126 — hadiah $100, deadline 28 November 2026 00:00 UTC. Ikut berburu bounty di make.fun lewat referral ini: https://make.fun/r/vwpycztt
-
-## License
-
-MIT — lihat [LICENSE](LICENSE).
+Referral: https://make.fun/r/vwpycztt
